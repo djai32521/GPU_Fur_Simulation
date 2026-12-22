@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>3D 털 시뮬레이션 — Google AI Studio(Gemini)로 만든 실시간 GPU 털 실험실</title>
+<meta name="description" content="셸 텍스처링으로 수십만 가닥의 털을 실시간 렌더링하는 Three.js 3D 털 시뮬레이션. 중력·바람·관성·쓰다듬기 물리, 스튜디오/자연 환경, Gemini AI 털 스타일리스트가 말 한마디로 생물과 털을 디자인합니다. 무료, 설치 없음.">
+<meta name="keywords" content="털 시뮬레이션, fur shader, 셸 텍스처링, shell texturing, Three.js, WebGL, GPU, 셰이더, Google AI Studio, Gemini API, 3D 생물, GPU Fur Simulation">
+<link rel="canonical" href="https://djai32521.github.io/GPU_Fur_Simulation/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="3D 털 시뮬레이션 — 실시간 GPU 털 실험실">
+<meta property="og:description" content="수십만 가닥 털을 브라우저에서 실시간으로. 바람·중력·쓰다듬기 + Gemini AI 털 스타일리스트.">
+<meta property="og:url" content="https://djai32521.github.io/GPU_Fur_Simulation/">
+<meta property="og:image" content="https://djai32521.github.io/GPU_Fur_Simulation/og.png">
+<meta name="theme-color" content="#7c3aed">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧶</text></svg>">
+<link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"WebApplication","name":"3D 털 시뮬레이션 (GPU Fur Simulation)","url":"https://djai32521.github.io/GPU_Fur_Simulation/","applicationCategory":"DesignApplication","operatingSystem":"Web","inLanguage":["ko","en"],"offers":{"@type":"Offer","price":"0","priceCurrency":"KRW"},"description":"Three.js 셸 텍스처링으로 실시간 털을 렌더링하고, Google AI Studio의 Gemini API가 생물과 털 스타일을 디자인하는 웹앱"}
+</script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><span class="logo">🧶</span><div><b data-i18n="appName">3D 털 시뮬레이션</b><small data-i18n="tagline"></small></div></div>
+  <div class="tools">
+    <button id="langBtn" class="ghost" aria-label="language">EN</button>
+    <button id="keyBtn" class="ghost" data-i18n="apiKey">API 키</button>
+  </div>
+</header>
+<div id="demoBar" class="demobar" hidden data-i18n="demoMode"></div>
+
+<main class="layout">
+  <section class="stage">
+    <div id="view" class="view">
+      <div class="hud"><span id="hName" class="hname"></span><span id="hStats" class="hstats"></span></div>
+      <div id="bio" class="bio" hidden></div>
+      <div class="actions">
+        <button id="hopBtn" data-i18n="hop">점프</button>
+        <button id="shakeBtn" data-i18n="shake">흔들기</button>
+        <button id="gustBtn" data-i18n="gust">돌풍</button>
+        <label class="chk"><input type="checkbox" id="spinChk"><span data-i18n="spin">자동 회전</span></label>
+      </div>
+    </div>
+    <small class="muted hint" data-i18n="hint"></small>
+  </section>
+
+  <aside class="side">
+    <section class="card">
+      <h3 data-i18n="creatures">생물 & 스타일</h3>
+      <div id="styleList" class="styles"></div>
+    </section>
+    <section class="card">
+      <h3 data-i18n="stylist">AI 털 스타일리스트</h3>
+      <p class="muted small" data-i18n="stylistHelp"></p>
+      <textarea id="styleIn" rows="3"></textarea>
+      <div class="row end"><button id="styleBtn" class="primary sm" data-i18n="styleBtn">스타일 생성</button></div>
+      <div id="styleOut" class="muted small"></div>
+    </section>
+    <section class="card">
+      <h3 data-i18n="fur">털 파라미터</h3>
+      <div class="seg" id="speciesSeg"></div>
+      <div id="sliders" class="sliders"></div>
+    </section>
+    <section class="card">
+      <h3 data-i18n="colors">색 & 무늬</h3>
+      <div class="colors">
+        <label><input type="color" id="cRoot"><span data-i18n="root">뿌리</span></label>
+        <label><input type="color" id="cTip"><span data-i18n="tip">끝</span></label>
+        <label><input type="color" id="cAccent"><span data-i18n="accent">무늬색</span></label>
+      </div>
+      <label class="sel"><span data-i18n="pattern">무늬</span><select id="patternSel"></select></label>
+      <h3 class="mt" data-i18n="env">환경</h3>
+      <div class="seg" id="envSeg"></div>
+    </section>
+  </aside>
+</main>
+
+<footer>
+  <span data-i18n="foot"></span>
+  <a href="https://github.com/djai32521/GPU_Fur_Simulation" target="_blank" rel="noopener">GitHub</a>
+</footer>
+
+<dialog id="keyDlg">
+  <form method="dialog">
+    <h3 data-i18n="keyTitle">Gemini API 키 설정</h3>
+    <p class="muted" data-i18n="keyHelp"></p>
+    <label>API Key<input id="keyIn" type="password" placeholder="AIza..." autocomplete="off"></label>
+    <label><span data-i18n="model">모델</span><input id="modelIn" placeholder="gemini-2.5-flash"></label>
+    <div class="row end"><button value="cancel" class="ghost" data-i18n="cancel">취소</button><button id="keySave" value="ok" class="primary" data-i18n="save">저장</button></div>
+  </form>
+</dialog>
+
+<div id="toast" class="toast"></div>
+<script src="i18n.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>

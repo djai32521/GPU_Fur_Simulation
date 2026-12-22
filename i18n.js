@@ -1,0 +1,47 @@
+// 한국어(기본) / English
+window.I18N = {
+  ko: {
+    appName: "3D 털 시뮬레이션", tagline: "Google AI Studio · Gemini로 만든 GPU 털 실험실", apiKey: "API 키",
+    creatures: "생물 & 스타일", stylist: "AI 털 스타일리스트",
+    stylistHelp: "원하는 생물과 털을 말로 설명하면 Gemini가 체형·털 길이·밀도·색·무늬·환경을 JSON으로 디자인하고 도감 설명을 씁니다.",
+    stylePh: "예: 눈 덮인 산에 사는 아기 설인, 털끝이 은은한 하늘색이고 바람에 잘 날리는 긴 털",
+    styleBtn: "스타일 생성", styling: "Gemini가 털을 손질하는 중…",
+    fur: "털 파라미터", length: "털 길이", density: "밀도", shells: "셸(레이어) 수", stiffness: "뻣뻣함", gravity: "중력", wind: "바람", curl: "곱슬기", thick: "굵기",
+    colors: "색 & 무늬", root: "뿌리", tip: "끝", accent: "무늬색", pattern: "무늬",
+    patterns: { solid: "단색", spots: "점박이", stripes: "줄무늬", belly: "배 쪽 밝게", tips: "끝만 물들임" },
+    env: "환경", studio: "스튜디오", nature: "자연",
+    species: { puff: "모찌(솜뭉치)", fox: "여우", bear: "곰", bunny: "토끼" },
+    hop: "점프", shake: "흔들기", gust: "돌풍", spin: "자동 회전",
+    hint: "드래그: 회전 · 휠: 확대 · 털 위로 마우스를 움직이면 쓰다듬기",
+    bio: "도감", strands: "가닥", fps: "FPS",
+    foot: "API 키와 스타일은 이 브라우저(localStorage)에만 저장되며 Google Gemini API 외 어디에도 전송되지 않습니다.",
+    keyTitle: "Gemini API 키 설정", keyHelp: "Google AI Studio(aistudio.google.com) → Get API key에서 무료로 발급받을 수 있습니다.",
+    model: "모델", cancel: "취소", save: "저장", saved: "저장되었습니다",
+    needKey: "먼저 Gemini API 키를 설정하세요 (?demo 로 키 없이 체험 가능)", fail: "실패",
+    aiTag: "AI 생성", demoStyled: "데모: 미리 생성된 AI 스타일을 적용했습니다", styled: "새 스타일이 추가되었습니다",
+    del: "삭제", demoMode: "데모 모드 — API 키 없이 미리 생성된 AI 스타일로 체험 중",
+    lang: "Korean"
+  },
+  en: {
+    appName: "GPU Fur Simulation", tagline: "A real-time fur lab built with Google AI Studio · Gemini", apiKey: "API Key",
+    creatures: "Creatures & styles", stylist: "AI Fur Stylist",
+    stylistHelp: "Describe a creature and its coat in plain words — Gemini designs body type, length, density, colors, pattern and environment as JSON and writes a field-guide entry.",
+    stylePh: "e.g. a baby yeti from snowy peaks, long wind-swept fur with pale sky-blue tips",
+    styleBtn: "Generate style", styling: "Gemini is grooming the fur…",
+    fur: "Fur parameters", length: "Length", density: "Density", shells: "Shells (layers)", stiffness: "Stiffness", gravity: "Gravity", wind: "Wind", curl: "Curl", thick: "Thickness",
+    colors: "Color & pattern", root: "Root", tip: "Tip", accent: "Accent", pattern: "Pattern",
+    patterns: { solid: "Solid", spots: "Spots", stripes: "Stripes", belly: "Light belly", tips: "Dyed tips" },
+    env: "Environment", studio: "Studio", nature: "Nature",
+    species: { puff: "Mochi (puffball)", fox: "Fox", bear: "Bear", bunny: "Bunny" },
+    hop: "Hop", shake: "Shake", gust: "Gust", spin: "Auto-rotate",
+    hint: "Drag: orbit · Wheel: zoom · Move the cursor over the fur to pet it",
+    bio: "Field guide", strands: "strands", fps: "FPS",
+    foot: "Your API key and styles are stored only in this browser (localStorage) and sent nowhere except the Google Gemini API.",
+    keyTitle: "Gemini API key", keyHelp: "Get a free key at Google AI Studio (aistudio.google.com) → Get API key.",
+    model: "Model", cancel: "Cancel", save: "Save", saved: "Saved",
+    needKey: "Set your Gemini API key first (or try ?demo without a key)", fail: "Failed",
+    aiTag: "AI", demoStyled: "Demo: applied a pre-generated AI style", styled: "New style added",
+    del: "Delete", demoMode: "Demo mode — using pre-generated AI styles, no API key needed",
+    lang: "English"
+  }
+};
